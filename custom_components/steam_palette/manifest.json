@@ -1,17 +1,21 @@
 {
   "domain": "steam_palette",
   "name": "Steam Palette",
+  "categories": [
+    "media_entertainment.gaming",
+    "lighting"
+  ],
   "codeowners": [
     "@Progkaeppchen"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/Progkaeppchen/ha-steam-palette",
-  "iot_class": "cloud_polling",
-  "version": "1.0.0",
-  "requirements": [],
   "dependencies": [
     "image"
   ],
+  "documentation": "https://github.com/Progkaeppchen/ha-steam-palette",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Progkaeppchen/ha-steam-palette/issues",
-  "integration_type": "service"
+  "requirements": [],
+  "version": "1.0.0"
 }
