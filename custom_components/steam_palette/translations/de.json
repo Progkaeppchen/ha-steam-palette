@@ -1,0 +1,114 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Steam Palette",
+        "description": "Richtet die Steam-Palette-Integration ein. Die Lampen und der Steam-Sensor werden anschließend über „Konfigurieren“ eingestellt."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Steam Palette ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Steam Palette verwalten",
+        "description": "Konfiguriere den Spielesensor, Lampenpositionen, die Farbgewichtung und Spielprofile.",
+        "menu_options": {
+          "configure_source": "Steam-Spielesensor auswählen",
+          "add_lamp": "Lampe hinzufügen",
+          "edit_lamp": "Position einer Lampe ändern",
+          "remove_lamp": "Lampe entfernen",
+          "configure_weight": "Farbgewichtung einstellen",
+          "manage_brightness_profiles": "Spielprofile verwalten"
+        }
+      },
+      "configure_source": {
+        "title": "Steam-Spielesensor",
+        "description": "Wähle den Sensor, der den aktuell gestarteten Spieltitel liefert.",
+        "data": {
+          "source_entity": "Steam-Spielesensor"
+        }
+      },
+      "add_lamp": {
+        "title": "Lampe hinzufügen",
+        "description": "X=0 ist links, X=100 rechts. Y=0 ist oben, Y=100 unten.",
+        "data": {
+          "entity_id": "Lampe",
+          "x": "X-Position (%)",
+          "y": "Y-Position (%)"
+        }
+      },
+      "edit_lamp": {
+        "title": "Lampe auswählen",
+        "description": "Wähle die Lampe, deren Position du ändern möchtest.",
+        "data": {
+          "entity_id": "Lampe"
+        }
+      },
+      "edit_lamp_values": {
+        "title": "Position bearbeiten",
+        "description": "Neue Position für {entity_id}.",
+        "data": {
+          "x": "X-Position (%)",
+          "y": "Y-Position (%)"
+        }
+      },
+      "remove_lamp": {
+        "title": "Lampe entfernen",
+        "description": "Wähle die Lampe, die entfernt werden soll.",
+        "data": {
+          "entity_id": "Lampe"
+        }
+      },
+      "configure_weight": {
+        "title": "Farbgewichtung",
+        "description": "**Bedeutung der Positionsgewichtung**\n\n| Gewichtung | Verhalten |\n| --- | --- |\n| 100 % | Ausschließlich lokale Farben |\n| 80 % | Überwiegend lokale Farben |\n| 60 % | Ausgewogen, Akzentfarben reserviert (Standard) |\n| 40 % | Starke Berücksichtigung unterschiedlicher Farbfamilien |\n| 20 % | Globale Farbvielfalt hat Vorrang |\n| 0 % | Maximale globale Farbvielfalt |\n\nBis einschließlich 60 % werden geeignete Farbfamilien verbindlich berücksichtigt, sofern genügend Lampen vorhanden sind.",
+        "data": {
+          "position_weight": "Positionsgenauigkeit (%)"
+        }
+      },
+      "profiles_empty": {
+        "title": "Noch keine Profile",
+        "description": "Starte zunächst ein Steam-Spiel."
+      },
+      "profile_values": {
+        "title": "Helligkeitsprofil",
+        "description": "Spiel: {game}\n\nLampen (Reihenfolge der Regler):\n{lamps}",
+        "data": {
+          "reset_profile": "Alle auf 100 % zurücksetzen"
+        }
+      },
+      "manage_brightness_profiles": {
+        "title": "Spiel auswählen",
+        "data": {
+          "game": "Spiel"
+        }
+      },
+      "game_actions": {
+        "title": "Spielprofil verwalten",
+        "menu_options": {
+          "profile_values": "Helligkeiten bearbeiten",
+          "delete_game": "Spielprofil vollständig löschen"
+        }
+      },
+      "delete_game": {
+        "title": "Spielprofil löschen",
+        "description": "Alle gespeicherten Daten für {game} löschen: Artwork, Vorschau, Farben und Helligkeiten.",
+        "data": {
+          "confirm": "Löschen bestätigen"
+        }
+      }
+    },
+    "error": {
+      "entity_already_added": "Diese Lampe ist bereits in der Liste enthalten."
+    },
+    "abort": {
+      "profile_saved": "Helligkeitsprofil gespeichert.",
+      "game_active": "Beende zuerst das Spiel.",
+      "game_deleted": "Spielprofil gelöscht.",
+      "delete_failed": "Dateien konnten nicht vollständig gelöscht werden."
+    }
+  }
+}
