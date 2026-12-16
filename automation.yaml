@@ -1,0 +1,69 @@
+alias: Steam Palette - Gaming Beleuchtung
+triggers:
+  - trigger: state
+    entity_id: sensor.steam_palette_colors
+    to: 'ready'
+  - trigger: state
+    entity_id: sensor.steam_palette_colors
+    attribute: lamp_colors
+  - trigger: state
+    entity_id: sensor.steam_palette_colors
+    to: 'idle'
+  - trigger: state
+    entity_id: sensor.steam_palette_colors
+    to: 'error'
+  - trigger: homeassistant
+    event: start
+    id: startup
+actions:
+  - if:
+      - condition: trigger
+        id: startup
+    then:
+      - wait_template: "{{ states('sensor.steam_palette_colors') in ['ready', 'idle', 'error'] }}"
+        timeout: '00:02:00'
+        continue_on_timeout: false
+  - variables:
+      lamp_colors: "{{ state_attr('sensor.steam_palette_colors', 'lamp_colors') or {} }}"
+  - choose:
+      - conditions: "{{ is_state('sensor.steam_palette_colors', 'ready') }}"
+        sequence:
+          - repeat:
+              for_each: "{{ lamp_colors.keys() | list }}"
+              sequence:
+                - if:
+                    - condition: template
+                      value_template: "{{ lamp_colors[repeat.item].brightness_pct | default(100) | int == 0 }}"
+                  then:
+                    - action: layers.set
+                      target:
+                        entity_id: "{{ repeat.item }}"
+                      data:
+                        layer: steam_palette
+                        priority: 50
+                        mode: set
+                        state: 'off'
+                        transition: 3
+                        owner: Steam Palette
+                  else:
+                    - action: layers.set
+                      target:
+                        entity_id: "{{ repeat.item }}"
+                      data:
+                        layer: steam_palette
+                        priority: 50
+                        mode: set
+                        state: 'on'
+                        rgb_color: "{{ lamp_colors[repeat.item].rgb_color }}"
+                        brightness_pct: "{{ lamp_colors[repeat.item].brightness_pct | default(100) | int }}"
+                        transition: 3
+                        resume_after_manual: false
+                        only_if_present: false
+                        owner: Steam Palette
+      - conditions: "{{ states('sensor.steam_palette_colors') in ['idle', 'error'] }}"
+        sequence:
+          - action: layers.clear
+            data:
+              layer: steam_palette
+              transition: 3
+mode: restart

@@ -1,0 +1,14 @@
+type: markdown
+title: Steam Palette
+content: |
+  {% set url = state_attr('sensor.steam_palette_colors', 'preview_url') %}
+  {% if url -%}
+  ![Farbvorschau]({{ url }})
+  {% endif %}
+
+  {% set colors = state_attr('sensor.steam_palette_colors', 'lamp_colors') or {} %}
+  | Nr. | Lampe | Vorschau | HEX | Helligkeit |
+  | --- | --- | --- | --- | --- |
+  {% for entity, lamp in colors.items() -%}
+  | {{ lamp.index }} | {{ state_attr(entity, 'friendly_name') or entity }} | <font color="{{ lamp.hex }}">██████</font> | {{ lamp.hex }} | {{ lamp.brightness_pct | default(100) }} % |
+  {% endfor %}
