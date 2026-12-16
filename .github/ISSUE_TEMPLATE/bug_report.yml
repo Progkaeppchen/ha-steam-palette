@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible Steam Palette problem
+title: "[Bug]: "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and Steam Palette versions
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include expected behavior and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs and sensor state
+      description: Remove secrets, tokens and personal information before posting.
