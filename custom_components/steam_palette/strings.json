@@ -1,0 +1,114 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Steam Palette",
+        "description": "Set up Steam Palette. Configure your lights and the Steam game sensor afterwards using Configure."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Steam Palette is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage Steam Palette",
+        "description": "Configure the game sensor, light positions, color weighting and game profiles.",
+        "menu_options": {
+          "configure_source": "Choose Steam game sensor",
+          "add_lamp": "Add a light",
+          "edit_lamp": "Edit light position",
+          "remove_lamp": "Remove a light",
+          "configure_weight": "Adjust color weighting",
+          "manage_brightness_profiles": "Manage game profiles"
+        }
+      },
+      "configure_source": {
+        "title": "Steam game sensor",
+        "description": "Choose the sensor that reports the currently running game title.",
+        "data": {
+          "source_entity": "Steam game sensor"
+        }
+      },
+      "add_lamp": {
+        "title": "Add a light",
+        "description": "X=0 is left, X=100 is right. Y=0 is top, Y=100 is bottom.",
+        "data": {
+          "entity_id": "Light",
+          "x": "X position (%)",
+          "y": "Y position (%)"
+        }
+      },
+      "edit_lamp": {
+        "title": "Select light",
+        "description": "Choose the light whose position you want to edit.",
+        "data": {
+          "entity_id": "Light"
+        }
+      },
+      "edit_lamp_values": {
+        "title": "Edit position",
+        "description": "New position for {entity_id}.",
+        "data": {
+          "x": "X position (%)",
+          "y": "Y position (%)"
+        }
+      },
+      "remove_lamp": {
+        "title": "Remove a light",
+        "description": "Choose the light to remove.",
+        "data": {
+          "entity_id": "Light"
+        }
+      },
+      "configure_weight": {
+        "title": "Color weighting",
+        "description": "**Position weighting explained**\n\n| Weight | Behavior |\n| --- | --- |\n| 100% | Local colors only |\n| 80% | Mostly local colors |\n| 60% | Balanced, reserved accents (default) |\n| 40% | Strong emphasis on distinct color families |\n| 20% | Global color diversity takes priority |\n| 0% | Maximum global color diversity |\n\nAt 60% or below, eligible color families are reserved whenever enough lights are available.",
+        "data": {
+          "position_weight": "Position accuracy (%)"
+        }
+      },
+      "profiles_empty": {
+        "title": "No profiles yet",
+        "description": "Start a Steam game first."
+      },
+      "profile_values": {
+        "title": "Brightness profile",
+        "description": "Game: {game}\n\nLamps (in slider order):\n{lamps}",
+        "data": {
+          "reset_profile": "Reset all to 100%"
+        }
+      },
+      "manage_brightness_profiles": {
+        "title": "Select game",
+        "data": {
+          "game": "Game"
+        }
+      },
+      "game_actions": {
+        "title": "Manage game profile",
+        "menu_options": {
+          "profile_values": "Edit brightness",
+          "delete_game": "Delete all game data"
+        }
+      },
+      "delete_game": {
+        "title": "Delete game profile",
+        "description": "Delete all stored data for {game}: artwork, preview, colors and brightness.",
+        "data": {
+          "confirm": "Confirm deletion"
+        }
+      }
+    },
+    "error": {
+      "entity_already_added": "This light has already been added."
+    },
+    "abort": {
+      "profile_saved": "Brightness profile saved.",
+      "game_active": "Stop the game first.",
+      "game_deleted": "Game profile deleted.",
+      "delete_failed": "Could not delete all files."
+    }
+  }
+}
